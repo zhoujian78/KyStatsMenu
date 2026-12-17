@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KyStatsMenu
+GenericName=System Monitor
+Comment=CPU / 内存 / 温度 / 网络 / 磁盘 监控
+Exec=/usr/bin/kystatsmenu
+Icon=kystatsmenu
+Terminal=false
+Categories=System;
+StartupNotify=false

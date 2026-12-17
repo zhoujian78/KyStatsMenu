@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 构建/临时
+*.deb.bak
+*.tmp
+
+# WorkBuddy 项目数据（记忆/会话数据，不纳入版本控制）
+/.workbuddy/
+
+# 第三方 deb 解包与离线研究素材（保留在磁盘，但不纳入版本控制）
+/debs/
+/debs2/
+/root/
+/root2/
+/pylib/
+/share/glib-2.0/schemas/
+/ovl/
+
+# 本机构建产物和工具配置
+*.deb
+/pkg/kystatsmenu/DEBIAN/md5sums
+/pkg/kystatsmenu/usr/share/doc/kystatsmenu/changelog.Debian.gz
+/pkg/kystatsmenu/usr/share/man/man1/kystatsmenu.1.gz
+/pkg/kystatsmenu/usr/share/kystatsmenu/kystatsmenu.py
+/.aws/
+/.codex/
+/.agents/

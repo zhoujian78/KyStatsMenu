@@ -1,0 +1,5 @@
+#!/bin/sh
+# 主程序使用 Gdk.Screen / 窗口定位 / Gtk.StatusIcon 等 X11 专有 API，
+# 在 Wayland 会话下必须强制 X11 后端（经 XWayland）才能正常绘制与定位。
+exec env GDK_BACKEND=x11 \
+    /usr/bin/python3 /usr/share/kystatsmenu/kystatsmenu.py "$@"

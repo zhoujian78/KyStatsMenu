@@ -1,0 +1,47 @@
+.TH KYSTATSMENU 1 "2026-11-27" "KyStatsMenu" "User Commands"
+.SH NAME
+kystatsmenu \- UKUI 桌面托盘系统监控卡片与状态条
+.SH SYNOPSIS
+.B kystatsmenu
+.RI [ \-\-show ]
+.SH DESCRIPTION
+.B kystatsmenu
+通过标准 StatusNotifierItem (SNI) 协议接入系统托盘，点击托盘图标弹出
+Cairo 自绘的监控卡片，或显示可拖动的状态条。监控 CPU（含每核占用与历史
+曲线）、内存、交换分区、网络上下行速率、磁盘占用与读写速率、硬件温度
+（CPU / SSD / WIFI）以及系统运行时间。
+.PP
+界面不依赖 GTK 模板或 Glade，全部由 cairo/Pango 绘制；跟随 UKUI 深浅色
+主题、主题色与屏幕缩放。SNI 不可用时自动回退到传统托盘图标。
+.SH OPTIONS
+.TP
+.B \-\-show
+启动后立即显示监控卡片（否则仅显示托盘图标）。
+.SH ENVIRONMENT
+.TP
+.B STATMON_SHOW=1
+等价于 \-\-show。
+.TP
+.B STATMON_DARK=1|0
+强制深色 / 浅色配色，覆盖系统主题检测。
+.TP
+.B STATMON_HINT
+窗口类型提示：utility（默认）、dock、dialog、normal。
+.SH FILES
+.TP
+.I ~/.config/ukui\-statmon/config.json
+用户配置（显示模式、状态条位置与条目、卡片区块、网卡、挂载点、
+温度告警阈值、刷新间隔、背景不透明度）。
+.SH NOTES
+需要会话总线上的 org.kde.StatusNotifierWatcher 才能显示 SNI 托盘图标；
+运行依赖 python3\-gi\-cairo，缺失时程序会明确报错并退出。
+.PP
+启动器 \fB/usr/bin/kystatsmenu\fR 会强制 \fBGDK_BACKEND=x11\fR：主程序
+使用 Gdk.Screen、窗口定位与 Gtk.StatusIcon 等 X11 专有 API，在 Wayland
+会话中需经 XWayland 运行。\fB/etc/xdg/autostart/kystatsmenu.desktop\fR
+在登录进图形桌面时自启。
+.SH SEE ALSO
+.BR psutil (3),
+.BR conky (1)
+.SH AUTHOR
+zhoujian <zhoujian@localhost>

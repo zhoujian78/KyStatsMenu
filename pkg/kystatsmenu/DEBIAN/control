@@ -1,0 +1,13 @@
+Package: kystatsmenu
+Version: 1.0.17
+Architecture: all
+Maintainer: zhoujian <zhoujian@localhost>
+Depends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, python3-cairo, python3-psutil, python3-pil
+Section: utils
+Priority: optional
+Description: KyStatsMenu 系统监控托盘工具 (SNI tray system monitor)
+ CPU / 内存 / 温度 / 网速 / 磁盘 监控卡片与可拖动状态条，通过
+ StatusNotifierItem 协议接入支持 SNI 的面板（UKUI / KDE / XFCE 等），
+ 并在 SNI 不可用时回退到传统托盘图标。
+ 设置窗口可配置状态条与卡片显示区块、网卡与磁盘挂载点、温度告警阈值、
+ 刷新间隔与背景不透明度，跟随系统深浅色主题与主题色。

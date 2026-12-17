@@ -1,0 +1,10 @@
+{
+  "Id": "org.ukui.statmon",
+  "Name": "KyStatsMenu",
+  "Description": "Live system metrics",
+  "Description[zh_CN]": "实时系统指标",
+  "Icon": "utilities-system-monitor",
+  "Version": "1.0",
+  "ShowIn": "Panel",
+  "Contents": { "Main": "ui/main.qml" }
+}

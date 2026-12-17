@@ -1,0 +1,155 @@
+kystatsmenu (1.0.17) unstable; urgency=medium
+
+  * 双击任务栏指标打开或关闭监控总览，单击切换单项详情。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 15:31:16 +0800
+
+kystatsmenu (1.0.16) unstable; urgency=medium
+
+  * 再次单击同一任务栏指标时关闭详情卡片。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 15:27:41 +0800
+
+kystatsmenu (1.0.15) unstable; urgency=medium
+
+  * 将任务栏详情卡片定位到被点击指标的内侧，并适配混合缩放坐标。
+  * 提高任务栏指标文字的对比度。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 15:09:42 +0800
+
+kystatsmenu (1.0.14) unstable; urgency=medium
+
+  * 固定任务栏小组件各指标的宽度，避免采样更新时改变任务栏布局。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 15:05:03 +0800
+
+kystatsmenu (1.0.13) unstable; urgency=medium
+
+  * 修复经典任务栏中小组件无法识别面板方向的问题。
+  * 允许已手动注册的小组件在经典任务栏和桌面状态条之间切换。
+  * 当经典任务栏拒绝动态注册时，明确说明原因。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 14:55:24 +0800
+
+kystatsmenu (1.0.12) unstable; urgency=medium
+
+  * 将应用菜单、托盘和任务栏小组件的显示名称改为 KyStatsMenu。
+  * 将 Debian 包和启动命令改为 kystatsmenu。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 14:41:02 +0800
+
+ukui-statmon (1.0.11) unstable; urgency=medium
+
+  * 支持通过独立扩展包将状态条嵌入 UKUI 任务栏。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 17 Dec 2026 15:00:00 +0800
+
+ukui-statmon (1.0.10) unstable; urgency=medium
+
+  * 进程榜单优先显示常见解释器运行的项目、模块或脚本名。
+
+ -- zhoujian <zhoujian@localhost>  Wed, 16 Dec 2026 17:30:00 +0800
+
+ukui-statmon (1.0.9) unstable; urgency=medium
+
+  * 在 CPU 和内存详情中显示占用最高的五个进程。
+
+ -- zhoujian <zhoujian@localhost>  Wed, 16 Dec 2026 17:25:00 +0800
+
+ukui-statmon (1.0.8) unstable; urgency=medium
+
+  * 将历史趋势窗口与项目详情卡片的标题栏、圆角和配色统一。
+
+ -- zhoujian <zhoujian@localhost>  Wed, 16 Dec 2026 17:23:00 +0800
+
+ukui-statmon (1.0.7) unstable; urgency=medium
+
+  * 重新设计历史趋势窗口，加入统计卡片、时间筛选和带单位的图表。
+  * 修复温度指标未出现在历史指标列表的问题。
+
+ -- zhoujian <zhoujian@localhost>  Wed, 16 Dec 2026 17:20:00 +0800
+
+ukui-statmon (1.0.6) unstable; urgency=medium
+
+  * 增加状态条项目详情、网络走势图、磁盘 SMART 和持久历史。
+  * 修复状态条首次显示和拖动越界，并在 X11 窗口消失时继续运行。
+  * 历史库无法打开时保留实时监控，趋势按采样时间绘制。
+  * 修复网卡读数恢复后的峰值、SMART 缓存和托盘菜单更新。
+
+ -- zhoujian <zhoujian@localhost>  Wed, 16 Dec 2026 17:16:00 +0800
+
+ukui-statmon (1.0.5) unstable; urgency=medium
+
+  * 修复：1.0.4 的输入层自愈会让状态条位置漂移（实测 1119 -> 796）。
+    - 原因：自愈重映射前把 Gtk.Window.get_position() 写回内存配置，
+      on_map 里的 place() 又用它 move 窗口；GDK 坐标与 X11 绝对坐标在
+      Xwayland 缩放下并不等价。
+    - 改为自愈重映射时跳过 place()，由 X server 保留 unmap/map 前的位置；
+      不再写回配置，位置仍以用户拖动时落盘的值为准。
+    - 增加跳过标志的 500ms 兜底清除，避免 map-event 未到达时残留。
+  * 复核：解锁后 Chrome 最大化、WorkBuddy 仍在后台时，状态条区域的点击
+    始终归状态条；制造覆盖窗口后 1 秒内自动恢复，位置与配置均不变。
+
+ -- zhoujian <zhoujian@localhost>  Fri, 27 Nov 2026 13:10:00 +0800
+
+ukui-statmon (1.0.4) unstable; urgency=medium
+
+  * 修复：Wayland + Xwayland 会话下，状态条会被后映射/最大化的窗口劫持
+    点击与拖动（看得见却点不到，双击反而作用于下层窗口的标题栏）。
+    - 根因：_NET_WM_STATE_ABOVE 只保证 compositor 的视觉层，X11 鼠标
+      事件仍按 Xwayland 内部堆叠顺序派发；Electron 等窗口最大化覆盖
+      (0,0) 全屏后会压在状态条之上。XRaiseWindow / 重新声明 ABOVE /
+      激活窗口均无法改变该堆叠顺序，只有重新映射可以。
+    - 新增 X11 输入层守护：周期性检测状态条区域是否被更上层的可见窗口
+      覆盖，命中时自动 hide/show 重新映射，把窗口插回堆叠顶部并让 WM
+      重新应用 ABOVE；带指数退避，避免频繁重映射。
+    - 重映射前把当前位置写回内存配置，状态条位置不跳动。
+  * 说明：纯 Python 源码包，无编译产物；仅用系统 libX11（GTK 已依赖），
+    非 X11 后端自动跳过守护。
+
+ -- zhoujian <zhoujian@localhost>  Fri, 27 Nov 2026 11:50:00 +0800
+
+ukui-statmon (1.0.3) unstable; urgency=medium
+
+  * 修复：状态条在部分会话下运行途中突然无法拖动、隐藏再显示后恢复的问题。
+    - 拖动不再依赖 motion 事件的 BUTTON1_MASK 状态位（XI2 下偶发缺失）。
+    - 显式声明 BUTTON1_MOTION_MASK，并在 realize / 每次 map 后重新声明事件掩码。
+    - 每次绘制自检事件掩码，被重置时自动恢复，无需手动隐藏再显示。
+    - map 时清理可能残留的拖动状态；首次显示延后到主循环，减少事件选择竞态。
+  * 说明：纯 Python 源码包，无编译产物；改动仅涉及状态条交互。
+
+ -- zhoujian <zhoujian@localhost>  Fri, 27 Nov 2026 09:50:00 +0800
+
+ukui-statmon (1.0.2) unstable; urgency=medium
+
+  * 修复：启动器强制 GDK_BACKEND=x11。主程序使用 Gdk.Screen / 窗口定位 /
+    Gtk.StatusIcon 等 X11 专有 API，Wayland 会话下 GTK 默认选用 Wayland
+    后端会导致窗口定位与托盘回退失效。
+  * 加固：autostart 与 applications desktop 的 Exec 改用绝对路径
+    /usr/bin/ukui-statmon，不再依赖会话 PATH 中是否包含可执行文件目录。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 26 Nov 2026 16:10:00 +0800
+
+ukui-statmon (1.0.1) unstable; urgency=medium
+
+  * 修复：声明 python3-gi-cairo 依赖，并在其缺失时明确报错退出，
+    避免 GTK draw 信号无法 marshaling cairo.Context 导致的界面静默白屏。
+  * 修复：SNI 注册失败时回退到 Gtk.StatusIcon，保证托盘仍可唤出。
+  * 新增：状态条与卡片显示区块均可配置、网卡与磁盘挂载点可选、
+    温度告警阈值与超温着色、设置窗口改为分页。
+  * 新增：postinst / prerm / postrm 维护脚本、md5sums、manpage、
+    README 与一键构建脚本。
+  * 同步最新主程序：高 DPI 缩放、字体基线对齐、网速上下行方向修正、
+    drivetemp 传感器支持、卡片高度与间距调整。
+
+ -- zhoujian <zhoujian@localhost>  Thu, 26 Nov 2026 12:30:00 +0800
+
+ukui-statmon (1.0.0) unstable; urgency=medium
+
+  * 初始版本：浮动监控卡片 + 可拖动状态条（CPU / 内存 / CPU温度 /
+    硬盘温度 / 网速 / 磁盘）
+  * 右键菜单：显示/隐藏、卡片与状态条模式切换、设置、退出
+  * 设置窗口：显示条目、刷新间隔（1-60秒）、背景不透明度
+  * 单实例锁（org.ukui.statmon）、跟随系统深浅色主题与主题色
+
+ -- zhoujian <zhoujian@localhost>  Sun, 23 Nov 2026 15:10:00 +0800
