@@ -6,9 +6,9 @@
 
 截图使用示例数据。
 
-| 监控总览 | 网络详情 |
-| --- | --- |
-| ![深色监控总览，显示 CPU、内存、网络、磁盘和温度](docs/screenshots/overview.png) | ![网络详情，显示上下行速率和历史曲线](docs/screenshots/network-detail.png) |
+### 监控总览与显示形态
+
+![深色监控总览，显示 CPU、内存、网络、磁盘和温度](docs/screenshots/overview.png)
 
 **桌面状态条**可拖动，单击指标可打开对应详情。
 
@@ -17,6 +17,18 @@
 **UKUI 任务栏小组件**使用透明背景。下图是浅色双行布局的预览。
 
 ![UKUI 任务栏小组件的浅色双行布局](docs/screenshots/taskbar-preview.png)
+
+### 单项详情
+
+| CPU 详情 | 网络详情 | 磁盘详情 |
+| --- | --- | --- |
+| ![CPU 总占用、进程排行和各核心负载](docs/screenshots/cpu-detail.png) | ![网络上下行速率与近期曲线](docs/screenshots/network-detail.png) | ![磁盘用量、读写速率和 SMART 读取入口](docs/screenshots/disk-detail.png) |
+
+### 历史趋势
+
+从托盘菜单选择「历史趋势」，可按指标和时段查询历史数据，并查看最新值、最低值、最高值及平均值。
+
+![最近 24 小时的 CPU 使用率历史查询](docs/screenshots/history.png)
 
 ## 功能
 
