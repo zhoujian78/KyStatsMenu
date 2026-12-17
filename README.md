@@ -2,6 +2,22 @@
 
 面向 UKUI 和麒麟桌面的轻量系统监控工具。可以从系统托盘打开监控总览，也可以使用可拖动的桌面状态条，或将实时指标嵌入 UKUI 任务栏。
 
+## 界面预览
+
+截图使用示例数据。
+
+| 监控总览 | 网络详情 |
+| --- | --- |
+| ![深色监控总览，显示 CPU、内存、网络、磁盘和温度](docs/screenshots/overview.png) | ![网络详情，显示上下行速率和历史曲线](docs/screenshots/network-detail.png) |
+
+**桌面状态条**可拖动，单击指标可打开对应详情。
+
+![深色桌面状态条](docs/screenshots/desktop-bar.png)
+
+**UKUI 任务栏小组件**使用透明背景。下图是浅色双行布局的预览。
+
+![UKUI 任务栏小组件的浅色双行布局](docs/screenshots/taskbar-preview.png)
+
 ## 功能
 
 - 实时监控 CPU、内存、交换分区、网络流量、磁盘容量与读写速率、硬件温度和系统运行时间。
